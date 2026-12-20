@@ -14,6 +14,7 @@ pids
 *.pid
 *.seed
 *.pid.lock
+state/*.lock
 
 # Coverage
 coverage
@@ -35,8 +36,9 @@ jspm_packages/
 # Git worktrees temp directory
 .worktrees/
 
-# Build output
+# Build output & reports
 dist/
 build/
 runs/
 reports/
+reports-test/

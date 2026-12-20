@@ -6,6 +6,7 @@ async function main() {
   let pollIntervalSec = 180;
   let dryRun = false;
   let once = false;
+  let resetState = false;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--max-hours' && args[i + 1]) {
@@ -16,11 +17,13 @@ async function main() {
       dryRun = true;
     } else if (args[i] === '--once') {
       once = true;
+    } else if (args[i] === '--reset-state') {
+      resetState = true;
     }
   }
 
-  console.log(`[SonarWard CLI] Starting with maxHours=${maxHours}, pollIntervalSec=${pollIntervalSec}, dryRun=${dryRun}, once=${once}`);
-  await runNightShift({ maxHours, pollIntervalSec, dryRun, once });
+  console.log(`[SonarWard CLI] Starting with maxHours=${maxHours}, pollIntervalSec=${pollIntervalSec}, dryRun=${dryRun}, once=${once}, resetState=${resetState}`);
+  await runNightShift({ maxHours, pollIntervalSec, dryRun, once, resetState });
 }
 
 if (require.main === module) {

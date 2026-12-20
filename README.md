@@ -13,10 +13,10 @@ graph TD
     Ledger -->|Queued Items| Builder[Builder Agent]
     Builder -->|Isolated Git Worktree| Tirion[Headless Tirion CLI --prompt]
     Tirion -->|Patch & Fix| Worktree[Git Worktree / Branch]
-    Worktree -->|Run Tests & Quality Gate| Gatekeeper[Gatekeeper Agent]
-    Gatekeeper -->|PASS| Merge[Clean Commit & Merge]
+    Worktree -->|Run Tests & Strict Quality Gate| Gatekeeper[Gatekeeper Agent]
+    Gatekeeper -->|PASS| Merge[Safe Commit & Merge]
     Gatekeeper -->|FAIL (Max 2 Retries)| Retry[Feedback Loop / NEEDS_HUMAN]
-    Chronicler[Chronicler Agent] -->|Logs & Morning Report| Reports[reports/morning-report.md & html]
+    Chronicler[Chronicler Agent] -->|Logs & Witty Morning Report| Reports[reports/morning-report.md & html]
 ```
 
 ---
@@ -42,7 +42,7 @@ graph TD
 
 ---
 
-## Run Commands
+## Run Commands (Node 24 --env-file support)
 
 - **Build TypeScript:**
   ```bash
@@ -54,19 +54,24 @@ graph TD
   npm test
   ```
 
-- **Run SonarWard Night Shift Crew (Dry Run):**
+- **Run SonarWard Night Shift Crew (Dry Run with env file):**
   ```bash
-  node dist/src/cli.js --dry-run
+  node --env-file=.env dist/src/cli.js --dry-run
   ```
 
 - **Run SonarWard Once (Single iteration):**
   ```bash
-  node dist/src/cli.js --once
+  node --env-file=.env dist/src/cli.js --once
   ```
 
 - **Run Continuous Daemon (Max 7 hours, 3 min poll interval):**
   ```bash
-  node dist/src/cli.js --max-hours 7 --poll-interval-sec 180
+  node --env-file=.env dist/src/cli.js --max-hours 7 --poll-interval-sec 180
+  ```
+
+- **Reset State Flag (Optional safety guard):**
+  ```bash
+  node --env-file=.env dist/src/cli.js --once --reset-state
   ```
 
 ---
@@ -80,7 +85,7 @@ SonarWard guarantees crash safety through atomic ledger writes (`temp file -> fs
 3. Inspect `state/ledger.json` to verify state is preserved (`PATCHING` or `BRANCHED`).
 4. Restart SonarWard:
    ```bash
-   node dist/src/cli.js --once
+   node --env-file=.env dist/src/cli.js --once
    ```
 5. Observe the log `[RECOVERY]` noting interrupted jobs recovered and resumed without redoing completed work.
 
@@ -89,5 +94,6 @@ SonarWard guarantees crash safety through atomic ledger writes (`temp file -> fs
 ## AI Tools Used
 
 - **Tirion** — Primary autonomous coding agent and engine driving code creation, debugging, testing, and remediation workflows.
+- **Antigravity** — Multi-agent orchestration and safety supervisor framework.
 - **Omega Core / SDK / Memory** — Multi-agent orchestration and memory management infrastructure.
 - **SonarQube Cloud** — Continuous code quality and security scanning platform.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T13:16:47.023Z",
+  "updatedAt": "2026-12-20T13:51:27.903Z",
   "items": [
     {
       "id": "SQ-BUG-001",
@@ -24,6 +24,78 @@
       "line": 55,
       "status": "QUEUED",
       "idempotencyKey": "SQ-SMELL-002-Simplify cognitive c",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW9ouEQoGrBCU_3H",
+      "component": "Parameshwar42_sonarward",
+      "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "filePath": ".github/workflows/sonar.yml",
+      "line": 26,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW9ouEQoGrBCU_3H-Omitting \"--ignore-s",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW9ouEQoGrBCU_3I",
+      "component": "Parameshwar42_sonarward",
+      "message": "Use full commit SHA hash for this dependency.",
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "filePath": ".github/workflows/sonar.yml",
+      "line": 32,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW9ouEQoGrBCU_3I-Use full commit SHA ",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW9euEQoGrBCU_3E",
+      "component": "Parameshwar42_sonarward",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "filePath": "src/builder.ts",
+      "line": 59,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW9euEQoGrBCU_3E-Make sure the \"PATH\"",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW9juEQoGrBCU_3F",
+      "component": "Parameshwar42_sonarward",
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "filePath": "src/cli.ts",
+      "line": 12,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW9juEQoGrBCU_3F-Prefer `Number.parse",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW9juEQoGrBCU_3G",
+      "component": "Parameshwar42_sonarward",
+      "message": "Prefer `Number.parseInt` over `parseInt`.",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "filePath": "src/cli.ts",
+      "line": 14,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW9juEQoGrBCU_3G-Prefer `Number.parse",
+      "retryCount": 0
+    },
+    {
+      "id": "AaKTpW7yuEQoGrBCU_3D",
+      "component": "Parameshwar42_sonarward",
+      "message": "Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "filePath": "src/gatekeeper.ts",
+      "line": 16,
+      "status": "QUEUED",
+      "idempotencyKey": "AaKTpW7yuEQoGrBCU_3D-Make sure the \"PATH\"",
       "retryCount": 0
     }
   ]

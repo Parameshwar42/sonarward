@@ -3,15 +3,22 @@ import { BuilderAgent } from './builder';
 import { GatekeeperAgent } from './gatekeeper';
 import { ChroniclerAgent } from './chronicler';
 import { AtomicLedger } from './ledger';
+import * as fs from 'fs';
 
-export async function runNightShift(options: { maxHours: number; pollIntervalSec: number; dryRun: boolean; once: boolean }) {
+export async function runNightShift(options: { maxHours: number; pollIntervalSec: number; dryRun: boolean; once: boolean; resetState: boolean }) {
   const chronicler = new ChroniclerAgent();
   chronicler.logEvent('INFO', 'Starting SonarWard Night Shift crew', options);
 
   const ledger = new AtomicLedger();
+
+  if (options.resetState && fs.existsSync('state/ledger.json')) {
+    chronicler.logEvent('WARN', 'Explicit --reset-state flag passed. Resetting state/ledger.json...');
+    fs.unlinkSync('state/ledger.json');
+  }
+
   const state = ledger.read();
 
-  // Crash recovery check: detect interrupted jobs
+  // Crash recovery check: detect interrupted jobs and log [RECOVERY]
   const interrupted = state.items.filter(i => i.status === 'BRANCHED' || i.status === 'PATCHING' || i.status === 'VERIFYING');
   if (interrupted.length > 0) {
     chronicler.logEvent('RECOVERY', `Detected ${interrupted.length} interrupted jobs from previous session. Resuming without redoing DONE work.`);
@@ -51,7 +58,7 @@ export async function runNightShift(options: { maxHours: number; pollIntervalSec
 
     if (patchSuccess) {
       ledger.updateStatus(item.id, 'VERIFYING');
-      const verified = gatekeeper.verifyAndMerge(item, worktreeDir);
+      const verified = await gatekeeper.verifyAndMerge(item, worktreeDir);
       if (verified) {
         chronicler.logEvent('INFO', `Successfully resolved and verified item ${item.id}`);
       }
