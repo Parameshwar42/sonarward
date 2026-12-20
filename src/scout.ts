@@ -1,4 +1,3 @@
-import { createOmega, agent, tool, runAgent } from '@future-agi/omega-core';
 import axios from 'axios';
 import { AtomicLedger, RemediationItem } from './ledger';
 
@@ -20,8 +19,9 @@ export class ScoutAgent {
   }
 
   public async pollAndPrioritize(): Promise<RemediationItem[]> {
-    console.log('[Scout] Polling SonarQube Cloud API & Omega intelligence...');
+    console.log(`[Scout] Polling SonarQube Cloud API for projectKey: ${this.config.projectKey}...`);
     let rawIssues: any[] = [];
+    let fetchedLive = false;
 
     try {
       if (this.config.sonarToken && this.config.sonarToken !== 'your_sonar_token_here') {
@@ -39,13 +39,17 @@ export class ScoutAgent {
         });
         if (response.data && response.data.issues) {
           rawIssues = response.data.issues;
+          fetchedLive = true;
+          console.log(`[Scout] Successfully pulled ${rawIssues.length} live issues from SonarQube Cloud for ${this.config.projectKey}`);
         }
-      } else {
-        console.log('[Scout] No valid SONAR_TOKEN provided. Using fallback deterministic queue for offline test / simulation.');
-        rawIssues = this.getFallbackIssues();
       }
     } catch (error: any) {
-      console.warn('[Scout] SonarQube API poll error (falling back to queue):', error.message);
+      console.warn('[Scout] SonarQube Cloud API poll error:', error.message);
+    }
+
+    // If no live issues pulled and no token, fall back only when offline simulation is needed
+    if (!fetchedLive && (!this.config.sonarToken || this.config.sonarToken === 'your_sonar_token_here')) {
+      console.log('[Scout] No valid SONAR_TOKEN provided. Using fallback deterministic queue for offline test / simulation.');
       rawIssues = this.getFallbackIssues();
     }
 
@@ -54,7 +58,17 @@ export class ScoutAgent {
       const type = issue.type || 'CODE_SMELL';
       const severity = issue.severity || 'MAJOR';
       const message = issue.message || 'SonarQube detected code issue';
-      const filePath = issue.component ? issue.component.split(':').pop() : 'target-app/src/index.ts';
+      
+      // Preserve exact filePath and line from SonarQube component format (e.g. "projectKey:target-app/src/index.ts")
+      let filePath = 'target-app/src/index.ts';
+      if (issue.component) {
+        const parts = issue.component.split(':');
+        if (parts.length > 1) {
+          filePath = parts.slice(1).join(':');
+        } else {
+          filePath = issue.component;
+        }
+      }
       const line = issue.line || 1;
 
       return {
@@ -74,12 +88,13 @@ export class ScoutAgent {
     const severityWeight: Record<string, number> = { BLOCKER: 5, CRITICAL: 4, MAJOR: 3, MINOR: 2, INFO: 1 };
     items.sort((a, b) => (severityWeight[b.severity] || 0) - (severityWeight[a.severity] || 0));
 
+    // Deduplicate strictly by issue key / id and upsert into state/ledger.json
     const currentState = this.ledger.read();
     for (const item of items) {
       const existing = currentState.items.find(i => i.id === item.id || i.idempotencyKey === item.idempotencyKey);
       if (existing) {
         if (existing.status === 'DONE' || existing.status === 'NEEDS_HUMAN') {
-          continue;
+          continue; // Preserve terminal states
         }
       } else {
         this.ledger.upsert(item);

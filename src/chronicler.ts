@@ -12,7 +12,7 @@ export class ChroniclerAgent {
   constructor(runsDir: string = 'runs', reportsDir: string = 'reports', ledgerPath: string = 'state/ledger.json') {
     this.logPath = path.join(runsDir, 'night-shift.log');
     this.morningReportMdPath = path.join(reportsDir, 'morning-report.md');
-    this.morningReportHtmlPath = path.join(reportsDir, 'reports/morning-report.html');
+    this.morningReportHtmlPath = path.join(reportsDir, 'morning-report.html');
     this.ledger = new AtomicLedger(ledgerPath);
     this.startTime = Date.now();
 

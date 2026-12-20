@@ -74,7 +74,7 @@ Edit ONLY the specified file with the smallest clean fix. Do NOT run git commit,
         });
 
         console.log(`[Builder] Running verification tests in worktree...`);
-        execFileSync(npmCmd, ['test'], { cwd: worktreeDir, stdio: 'inherit' });
+        execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm test'] : ['test'], { cwd: worktreeDir, stdio: 'inherit' });
 
         if (!fs.existsSync(resultFile)) {
           fs.writeFileSync(resultFile, JSON.stringify({ success: true, timestamp: new Date().toISOString() }));
