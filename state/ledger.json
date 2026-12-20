@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-20T13:16:47.023Z",
+  "items": [
+    {
+      "id": "SQ-BUG-001",
+      "component": "Parameshwar42_sonarward",
+      "message": "Fix potential payment timeout edge case in processPayment",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "filePath": "target-app/src/index.ts",
+      "line": 85,
+      "status": "QUEUED",
+      "idempotencyKey": "SQ-BUG-001-Fix potential paymen",
+      "retryCount": 0
+    },
+    {
+      "id": "SQ-SMELL-002",
+      "component": "Parameshwar42_sonarward",
+      "message": "Simplify cognitive complexity in calculateTotalInCurrency loop",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "filePath": "target-app/src/index.ts",
+      "line": 55,
+      "status": "QUEUED",
+      "idempotencyKey": "SQ-SMELL-002-Simplify cognitive c",
+      "retryCount": 0
+    }
+  ]
+}
