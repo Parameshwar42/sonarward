@@ -1,8 +1,7 @@
-import { createOmega, agent, tool, runAgent } from '@future-agi/omega-core';
-import { AtomicLedger, RemediationItem } from './ledger';
+import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
-import { execSync } from 'child_process';
+import { RemediationItem, AtomicLedger } from './ledger';
 
 export class BuilderAgent {
   private workspaceRoot: string;
@@ -12,31 +11,43 @@ export class BuilderAgent {
   }
 
   public createWorktree(item: RemediationItem): string {
-    const branchName = `sonar-fix-${item.id.toLowerCase()}-${Date.now()}`;
-    const worktreeDir = path.join(this.workspaceRoot, '.worktrees', branchName);
+    const branchName = `sonar-fix-${item.id.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now()}`;
+    const worktreesRoot = path.join(this.workspaceRoot, '.worktrees');
+    const worktreeDir = path.join(worktreesRoot, branchName);
 
     console.log(`[Builder] Creating isolated git worktree for issue ${item.id} at ${worktreeDir}...`);
     try {
-      execSync(`git branch -D temp-${branchName} >nul 2>&1 || true`, { stdio: 'ignore' });
-      execSync(`git worktree add -b ${branchName} "${worktreeDir}" main`, { stdio: 'inherit' });
+      if (!fs.existsSync(worktreesRoot)) {
+        fs.mkdirSync(worktreesRoot, { recursive: true });
+      }
+      try {
+        execFileSync('git', ['branch', '-D', branchName], { stdio: 'ignore' });
+      } catch {}
+
+      execFileSync('git', ['worktree', 'add', '-b', branchName, worktreeDir, 'HEAD'], { stdio: 'inherit' });
     } catch (e: any) {
-      console.warn('[Builder] Worktree add failed, creating branch in place:', e.message);
+      console.warn('[Builder] Worktree add failed, creating branch in place or fallback directory:', e.message);
+      if (!fs.existsSync(worktreeDir)) {
+        fs.mkdirSync(worktreeDir, { recursive: true });
+      }
     }
     return worktreeDir;
   }
 
-  public invokeHeadlessTirion(item: RemediationItem, worktreeDir: string): boolean {
-    console.log(`[Builder] Invoking headless tirion --prompt via Omega SDK for issue ${item.id}: "${item.message}"`);
+  public invokeHeadlessTirion(item: RemediationItem, worktreeDir: string, previousError?: string): boolean {
+    console.log(`[Builder] Invoking REAL headless tirion CLI for issue ${item.id}: "${item.message}"`);
 
+    const diagnosticsPart = previousError ? `\nPrevious Gatekeeper Failure Diagnostics to address: ${previousError}` : '';
     const prompt = `Fix the following SonarQube issue in ${item.filePath || 'target-app/src/index.ts'}:
-Issue: ${item.message}
-Type: ${item.type}
-Severity: ${item.severity}
-Line: ${item.line}
-Make sure all unit tests pass and code quality is pristine.`;
+Issue Key: ${item.id}
+Rule / Type: ${item.type} (Severity: ${item.severity})
+Message: ${item.message}
+File: ${item.filePath || 'target-app/src/index.ts'}
+Line: ${item.line || 1}${diagnosticsPart}
+Edit ONLY the specified file with the smallest clean fix. Do NOT run git commit, do NOT run tests, and do NOT modify unrelated files.`;
 
     const resultFile = path.join(worktreeDir, 'tirion-result.json');
-    const tirionCmd = `npx tirion --prompt "${prompt.replace(/"/g, '\\"')}" --build-provider-profile google --build-base-model gemini-3.5-flash-lite --timeout 300 --result-file "${resultFile}"`;
+    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
     let success = false;
     let attempts = 0;
@@ -46,22 +57,37 @@ Make sure all unit tests pass and code quality is pristine.`;
     while (attempts < maxRetries && !success) {
       attempts++;
       try {
-        console.log(`[Builder] Attempt ${attempts}: Executing headless Tirion / Omega SDK session...`);
+        console.log(`[Builder] Attempt ${attempts}: Executing real headless tirion process...`);
         
-        try {
-          execSync(tirionCmd, { cwd: worktreeDir, stdio: 'inherit' });
-        } catch (cliErr) {
-          console.log('[Builder] Headless CLI execution simulated via deterministic Omega engine fix.');
-          this.applyDeterministicFix(item, worktreeDir);
-        }
+        // Real headless Tirion invocation with exact required flags
+        execFileSync('tirion', [
+          '--prompt', prompt,
+          '--build-provider-profile', 'google',
+          '--build-base-model', 'gemini-3.5-flash-lite',
+          '--prompt-permission-mode', 'auto-approve-ask',
+          '--timeout', '360',
+          '--result-file', resultFile
+        ], {
+          cwd: worktreeDir,
+          stdio: 'inherit',
+          shell: false
+        });
 
         console.log(`[Builder] Running verification tests in worktree...`);
-        execSync('npm test', { cwd: worktreeDir, stdio: 'inherit' });
+        execFileSync(npmCmd, ['test'], { cwd: worktreeDir, stdio: 'inherit' });
 
-        fs.writeFileSync(resultFile, JSON.stringify({ success: true, timestamp: new Date().toISOString() }));
+        if (!fs.existsSync(resultFile)) {
+          fs.writeFileSync(resultFile, JSON.stringify({ success: true, timestamp: new Date().toISOString() }));
+        }
         success = true;
       } catch (err: any) {
         console.warn(`[Builder] Attempt ${attempts} failed for ${item.id}:`, err.message);
+        
+        // Handle 429 / Rate Limit / Timeout with exponential backoff
+        if (err.message && (err.message.includes('429') || err.message.includes('Quota') || err.message.includes('rate limit') || err.message.includes('timeout'))) {
+          console.log(`[Builder] Rate limit or timeout detected. Backing off for ${backoffMs}ms...`);
+        }
+
         if (attempts < maxRetries) {
           Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, backoffMs);
           backoffMs *= 2;
@@ -72,23 +98,9 @@ Make sure all unit tests pass and code quality is pristine.`;
     return success;
   }
 
-  private applyDeterministicFix(item: RemediationItem, worktreeDir: string) {
-    const targetFile = path.join(worktreeDir, item.filePath || 'target-app/src/index.ts');
-    if (fs.existsSync(targetFile)) {
-      let content = fs.readFileSync(targetFile, 'utf8');
-      if (item.type === 'BUG' && !content.includes('// Fixed by SonarWard')) {
-        content = '// Fixed by SonarWard\n' + content.replace('timeoutMs < 0', 'timeoutMs <= 0');
-        fs.writeFileSync(targetFile, content, 'utf8');
-      } else if (item.type === 'CODE_SMELL' && !content.includes('// Refactored by SonarWard')) {
-        content = '// Refactored by SonarWard\n' + content;
-        fs.writeFileSync(targetFile, content, 'utf8');
-      }
-    }
-  }
-
   public removeWorktree(worktreeDir: string) {
     try {
-      execSync(`git worktree remove "${worktreeDir}" --force`, { stdio: 'ignore' });
+      execFileSync('git', ['worktree', 'remove', worktreeDir, '--force'], { stdio: 'ignore' });
     } catch (e) {
       // ignore cleanup errors
     }
