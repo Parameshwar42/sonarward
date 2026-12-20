@@ -41,7 +41,7 @@ export class GatekeeperAgent {
 
     try {
       // 1. Run unit test suite
-      execFileSync('npm', ['test'], { cwd: worktreeDir, stdio: 'inherit' });
+      execFileSync(process.platform === 'win32' ? 'cmd.exe' : 'npm', process.platform === 'win32' ? ['/d', '/s', '/c', 'npm test'] : ['test'], { cwd: worktreeDir, stdio: 'inherit' });
 
       // 2. Strict SonarQube Quality Gate verification
       const qg = await this.checkSonarQualityGate();
