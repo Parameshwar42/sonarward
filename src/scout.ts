@@ -19,7 +19,7 @@ export class ScoutAgent {
   }
 
   public async pollAndPrioritize(): Promise<RemediationItem[]> {
-    console.log(`[Scout] Polling SonarQube Cloud API for projectKey: ${this.config.projectKey}...`);
+    console.log(`[Scout] Polling SonarQube Cloud API for projectKey: ${String(this.config.projectKey).replace(/[\r\n]/g, "")}...`);
     let rawIssues: any[] = [];
     let fetchedLive = false;
 
@@ -40,7 +40,7 @@ export class ScoutAgent {
         if (response.data && response.data.issues) {
           rawIssues = response.data.issues;
           fetchedLive = true;
-          console.log(`[Scout] Successfully pulled ${rawIssues.length} live issues from SonarQube Cloud for ${this.config.projectKey}`);
+          console.log(`[Scout] Successfully pulled ${rawIssues.length} live issues from SonarQube Cloud for ${String(this.config.projectKey).replace(/[\r\n]/g, "")}`);
         }
       }
     } catch (error: any) {

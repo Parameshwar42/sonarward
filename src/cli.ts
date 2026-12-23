@@ -10,9 +10,9 @@ async function main() {
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--max-hours' && args[i + 1]) {
-      maxHours = parseFloat(args[++i]);
+      maxHours = Number.parseFloat(args[++i]);
     } else if (args[i] === '--poll-interval-sec' && args[i + 1]) {
-      pollIntervalSec = parseInt(args[++i], 10);
+      pollIntervalSec = Number.parseInt(args[++i], 10);
     } else if (args[i] === '--dry-run') {
       dryRun = true;
     } else if (args[i] === '--once') {
