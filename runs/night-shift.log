@@ -1,0 +1,101 @@
+{"timestamp":"2026-12-20T12:56:30.618Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true}}
+{"timestamp":"2026-12-20T13:16:46.999Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true}}
+{"timestamp":"2026-12-20T13:16:47.032Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:16:47.033Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:19:35.693Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true}}
+{"timestamp":"2026-12-20T13:19:35.718Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:19:35.720Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:20:21.325Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true}}
+{"timestamp":"2026-12-20T13:20:21.347Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:20:21.349Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:22:06.488Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true}}
+{"timestamp":"2026-12-20T13:22:06.507Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:22:06.508Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:45:26.441Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T13:45:26.449Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:45:26.450Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:47:16.296Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T13:47:16.305Z","level":"INFO","message":"Found 2 queued items for remediation."}
+{"timestamp":"2026-12-20T13:47:16.306Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:51:27.018Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T13:51:27.910Z","level":"INFO","message":"Found 8 queued items for remediation."}
+{"timestamp":"2026-12-20T13:51:27.911Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:52:44.476Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":true,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T13:52:45.384Z","level":"INFO","message":"Found 8 queued items for remediation."}
+{"timestamp":"2026-12-20T13:52:45.385Z","level":"INFO","message":"Dry run enabled. Exiting before executing remediation."}
+{"timestamp":"2026-12-20T13:55:00.229Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T13:55:01.252Z","level":"INFO","message":"Found 11 queued items for remediation."}
+{"timestamp":"2026-12-20T13:55:01.252Z","level":"INFO","message":"Processing item SQ-BUG-001: Fix potential payment timeout edge case in processPayment"}
+{"timestamp":"2026-12-20T13:55:10.497Z","level":"WARN","message":"Item SQ-BUG-001 marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T13:55:10.559Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:10:02.567Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T14:10:03.397Z","level":"INFO","message":"Found 9 queued items for remediation."}
+{"timestamp":"2026-12-20T14:10:03.398Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:10:18.168Z","level":"WARN","message":"Item AaKTpW9ouEQoGrBCU_3H marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T14:10:18.219Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:12:50.369Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:12:50.371Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:12:51.239Z","level":"INFO","message":"Found 8 queued items for remediation."}
+{"timestamp":"2026-12-20T14:12:51.239Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:13:01.279Z","level":"WARN","message":"Item AaKTpW9ouEQoGrBCU_3H marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T14:13:01.328Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:15:28.241Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:15:28.242Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:15:29.162Z","level":"INFO","message":"Found 8 queued items for remediation."}
+{"timestamp":"2026-12-20T14:15:29.162Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:22:22.195Z","level":"WARN","message":"Item AaKTpW9ouEQoGrBCU_3H marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T14:22:25.274Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:29:58.558Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:29:58.559Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:29:59.425Z","level":"INFO","message":"Found 11 queued items for remediation."}
+{"timestamp":"2026-12-20T14:29:59.426Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:31:39.487Z","level":"WARN","message":"Item AaKTpW9ouEQoGrBCU_3H marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T14:31:39.551Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:37:01.490Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:37:01.493Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:37:02.161Z","level":"INFO","message":"Found 11 queued items for remediation."}
+{"timestamp":"2026-12-20T14:37:02.162Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:38:26.930Z","level":"WARN","message":"Item AaKTpW9ouEQoGrBCU_3H marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T14:38:26.984Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:40:17.619Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:40:17.621Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:40:18.559Z","level":"INFO","message":"Found 11 queued items for remediation."}
+{"timestamp":"2026-12-20T14:40:18.559Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:40:38.198Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:52:18.404Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:52:18.407Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:52:19.307Z","level":"INFO","message":"Found 12 queued items for remediation."}
+{"timestamp":"2026-12-20T14:52:19.307Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:53:11.029Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:54:21.356Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":true}}
+{"timestamp":"2026-12-20T14:54:21.357Z","level":"WARN","message":"Explicit --reset-state flag passed. Resetting state/ledger.json..."}
+{"timestamp":"2026-12-20T14:54:22.436Z","level":"INFO","message":"Found 11 queued items for remediation."}
+{"timestamp":"2026-12-20T14:54:22.437Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3H: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."}
+{"timestamp":"2026-12-20T14:55:10.657Z","level":"INFO","message":"Successfully resolved and verified item AaKTpW9ouEQoGrBCU_3H"}
+{"timestamp":"2026-12-20T14:55:10.712Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T14:56:37.623Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":8,"pollIntervalSec":180,"dryRun":false,"once":true,"resetState":false}}
+{"timestamp":"2026-12-20T14:56:46.565Z","level":"INFO","message":"Found 10 queued items for remediation."}
+{"timestamp":"2026-12-20T14:56:46.566Z","level":"INFO","message":"Processing item AaKTpW9ouEQoGrBCU_3I: Use full commit SHA hash for this dependency."}
+{"timestamp":"2026-12-20T14:57:10.788Z","level":"INFO","message":"Successfully resolved and verified item AaKTpW9ouEQoGrBCU_3I"}
+{"timestamp":"2026-12-20T14:57:10.843Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}
+{"timestamp":"2026-12-20T19:05:00.417Z","level":"INFO","message":"Starting SonarWard Night Shift crew","meta":{"maxHours":7,"pollIntervalSec":180,"dryRun":false,"once":false,"resetState":false}}
+{"timestamp":"2026-12-20T19:05:01.486Z","level":"INFO","message":"Found 9 queued items for remediation."}
+{"timestamp":"2026-12-20T19:05:01.486Z","level":"INFO","message":"Processing item AaKT5anXv2QS2ug_NWu4: Log Injection via unsanitized user input"}
+{"timestamp":"2026-12-20T19:06:35.857Z","level":"INFO","message":"Successfully resolved and verified item AaKT5anXv2QS2ug_NWu4"}
+{"timestamp":"2026-12-20T19:06:35.923Z","level":"INFO","message":"Processing item AaKT26M3cw2ZqsRfL_bU: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:07:33.623Z","level":"INFO","message":"Successfully resolved and verified item AaKT26M3cw2ZqsRfL_bU"}
+{"timestamp":"2026-12-20T19:07:33.681Z","level":"INFO","message":"Processing item AaKT26M3cw2ZqsRfL_bV: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:09:45.289Z","level":"WARN","message":"Item AaKT26M3cw2ZqsRfL_bV marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T19:09:45.342Z","level":"INFO","message":"Processing item AaKT26M3cw2ZqsRfL_bW: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:13:02.037Z","level":"WARN","message":"Item AaKT26M3cw2ZqsRfL_bW marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T19:13:02.090Z","level":"INFO","message":"Processing item AaKT26M3cw2ZqsRfL_bX: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:14:01.950Z","level":"INFO","message":"Successfully resolved and verified item AaKT26M3cw2ZqsRfL_bX"}
+{"timestamp":"2026-12-20T19:14:02.003Z","level":"INFO","message":"Processing item AaKTu4h2cw2ZqsRfKTuE: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:16:09.045Z","level":"INFO","message":"Successfully resolved and verified item AaKTu4h2cw2ZqsRfKTuE"}
+{"timestamp":"2026-12-20T19:16:09.096Z","level":"INFO","message":"Processing item AaKTu4h2cw2ZqsRfKTuF: Make sure the \"PATH\" variable only contains fixed, unwriteable directories."}
+{"timestamp":"2026-12-20T19:16:37.417Z","level":"INFO","message":"Successfully resolved and verified item AaKTu4h2cw2ZqsRfKTuF"}
+{"timestamp":"2026-12-20T19:16:37.469Z","level":"INFO","message":"Processing item AaKTpW9juEQoGrBCU_3F: Prefer `Number.parseFloat` over `parseFloat`."}
+{"timestamp":"2026-12-20T19:18:38.939Z","level":"WARN","message":"Item AaKTpW9juEQoGrBCU_3F marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T19:18:38.993Z","level":"INFO","message":"Processing item AaKTpW9juEQoGrBCU_3G: Prefer `Number.parseInt` over `parseInt`."}
+{"timestamp":"2026-12-20T19:21:25.832Z","level":"WARN","message":"Item AaKTpW9juEQoGrBCU_3G marked NEEDS_HUMAN after patch failure"}
+{"timestamp":"2026-12-20T19:21:25.888Z","level":"INFO","message":"SonarWard Night Shift run completed successfully."}

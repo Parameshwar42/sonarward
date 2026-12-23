@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SonarWard Morning Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 40px; background: #090d16; color: #f8fafc; }
+    .container { max-width: 900px; margin: auto; }
+    .card { background: #131c31; padding: 32px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); margin-bottom: 24px; border: 1px solid #1e293b; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 28px; }
+    h2 { color: #f1f5f9; font-size: 20px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+    .badge-success { background: #22c55e; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .badge-danger { background: #ef4444; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .badge-recovery { background: #f59e0b; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    ul { line-height: 1.8; }
+    .quote { font-style: italic; color: #94a3b8; background: #0f172a; padding: 16px; border-left: 4px solid #38bdf8; border-radius: 4px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>SonarWard Morning Report</h1>
+      <p>Generated at: <strong>2026-12-20T19:21:25.888Z</strong> (16 min shift)</p>
+      <h2>Metrics Delta</h2>
+      <ul>
+        <li>Total Issues Discovered: <strong>11</strong></li>
+        <li>Successfully Fixed & Verified: <span class="badge-success">7</span></li>
+        <li>Escalated to Human: <span class="badge-danger">4</span></li>
+        <li>Crash Recovery Events: <span class="badge-recovery">0</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Fixed Items & Commits</h2>
+      <ul>
+        <li><strong>[AaKTpW9ouEQoGrBCU_3H]</strong> VULNERABILITY (MAJOR): Omitting "--ignore-scripts" allows lifecycle scripts to run during package installation.</li><li><strong>[AaKTpW9ouEQoGrBCU_3I]</strong> VULNERABILITY (MAJOR): Use full commit SHA hash for this dependency.</li><li><strong>[AaKT5anXv2QS2ug_NWu4]</strong> VULNERABILITY (MINOR): Log Injection via unsanitized user input</li><li><strong>[AaKT26M3cw2ZqsRfL_bU]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories.</li><li><strong>[AaKT26M3cw2ZqsRfL_bX]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories.</li><li><strong>[AaKTu4h2cw2ZqsRfKTuE]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories.</li><li><strong>[AaKTu4h2cw2ZqsRfKTuF]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Escalated / FAILED Items (NEEDS_HUMAN)</h2>
+      <ul>
+        <li><strong>[AaKT26M3cw2ZqsRfL_bV]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories. — <em>Reason: Headless Tirion failed to patch</em></li><li><strong>[AaKT26M3cw2ZqsRfL_bW]</strong> VULNERABILITY (MINOR): Make sure the "PATH" variable only contains fixed, unwriteable directories. — <em>Reason: Headless Tirion failed to patch</em></li><li><strong>[AaKTpW9juEQoGrBCU_3F]</strong> CODE_SMELL (MINOR): Prefer `Number.parseFloat` over `parseFloat`. — <em>Reason: Headless Tirion failed to patch</em></li><li><strong>[AaKTpW9juEQoGrBCU_3G]</strong> CODE_SMELL (MINOR): Prefer `Number.parseInt` over `parseInt`. — <em>Reason: Headless Tirion failed to patch</em></li>
+      </ul>
+      <div class="quote">
+        "The code is clean, the tests are green, and the AirPods are securely on the desk." — SonarWard Chronicler
+      </div>
+    </div>
+  </div>
+</body>
+</html>
