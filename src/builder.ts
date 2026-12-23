@@ -1,6 +1,9 @@
 import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
+const GIT_BIN = process.env.GIT_BIN || (process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git');
+const TIRION_BIN = process.env.TIRION_BIN || (process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA || '', 'Programs', 'tirion', 'tirion.exe') : '/usr/local/bin/tirion');
+
 import { RemediationItem, AtomicLedger } from './ledger';
 
 export class BuilderAgent {
@@ -21,10 +24,10 @@ export class BuilderAgent {
         fs.mkdirSync(worktreesRoot, { recursive: true });
       }
       try {
-        execFileSync('git', ['branch', '-D', branchName], { stdio: 'ignore' });
+        execFileSync(GIT_BIN, ['branch', '-D', branchName], { stdio: 'ignore' });
       } catch {}
 
-      execFileSync('git', ['worktree', 'add', '-b', branchName, worktreeDir, 'HEAD'], { stdio: 'inherit' });
+      execFileSync(GIT_BIN, ['worktree', 'add', '-b', branchName, worktreeDir, 'HEAD'], { stdio: 'inherit' });
     } catch (e: any) {
       console.warn('[Builder] Worktree add failed, creating branch in place or fallback directory:', e.message);
       if (!fs.existsSync(worktreeDir)) {
@@ -60,7 +63,7 @@ Edit ONLY the specified file with the smallest clean fix. Do NOT run git commit,
         console.log(`[Builder] Attempt ${attempts}: Executing real headless tirion process...`);
         
         // Real headless Tirion invocation with exact required flags
-        execFileSync('tirion', [
+        execFileSync(TIRION_BIN, [
           '--prompt', prompt,
           '--build-provider-profile', 'google',
           '--build-base-model', 'gemini-3.5-flash-lite',
@@ -100,7 +103,7 @@ Edit ONLY the specified file with the smallest clean fix. Do NOT run git commit,
 
   public removeWorktree(worktreeDir: string) {
     try {
-      execFileSync('git', ['worktree', 'remove', worktreeDir, '--force'], { stdio: 'ignore' });
+      execFileSync(GIT_BIN, ['worktree', 'remove', worktreeDir, '--force'], { stdio: 'ignore' });
     } catch (e) {
       // ignore cleanup errors
     }

@@ -1,3 +1,4 @@
+const GIT_BIN = process.env.GIT_BIN || (process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git');
 import { execFileSync } from 'child_process';
 import axios from 'axios';
 import { RemediationItem, AtomicLedger } from './ledger';
@@ -54,9 +55,9 @@ export class GatekeeperAgent {
       console.log(`[Gatekeeper] Quality gate passed for ${item.id}. Committing and merging changes cleanly into main...`);
 
       // 3. Safe execFileSync for git commands (prevents quote injection / unescaped characters)
-      execFileSync('git', ['add', '.'], { cwd: worktreeDir, stdio: 'inherit' });
+      execFileSync(GIT_BIN, ['add', '.'], { cwd: worktreeDir, stdio: 'inherit' });
       const commitMsg = `fix(sonar): resolve ${item.id} - ${item.message}`;
-      execFileSync('git', ['commit', '-m', commitMsg], { cwd: worktreeDir, stdio: 'inherit' });
+      execFileSync(GIT_BIN, ['commit', '-m', commitMsg], { cwd: worktreeDir, stdio: 'inherit' });
       
       this.ledger.updateStatus(item.id, 'DONE');
       return true;
