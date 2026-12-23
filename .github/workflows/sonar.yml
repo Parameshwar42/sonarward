@@ -1,4 +1,4 @@
-name: SonarQube & Tests
+﻿name: SonarQube & Tests
 
 on:
   push:
@@ -19,16 +19,20 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies
         run: npm ci --ignore-scripts
 
+      - name: Build TypeScript
+        run: npm run build
+
       - name: Run Tests & Generate LCOV Coverage
         run: npm test
 
-      - name: SonarQube Cloud Scan
+      - name: SonarQube Cloud Scan (when CI token is configured)
+        if: ${{ secrets.SONAR_TOKEN != '' }}
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
