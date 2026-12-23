@@ -15,8 +15,8 @@ graph TD
     Tirion -->|Patch & Fix| Worktree[Git Worktree / Branch]
     Worktree -->|Run Tests & Strict Quality Gate| Gatekeeper[Gatekeeper Agent]
     Gatekeeper -->|PASS| Merge[Safe Commit & Merge]
-    Gatekeeper -->|FAIL (Max 2 Retries)| Retry[Feedback Loop / NEEDS_HUMAN]
-    Chronicler[Chronicler Agent] -->|Logs & Witty Morning Report| Reports[reports/morning-report.md & html]
+    Gatekeeper -->|"FAIL (Max 2 Retries)"| Retry[Feedback Loop / NEEDS_HUMAN]
+    Chronicler[Chronicler Agent] -->|Logs & Witty Morning Report| Reports["reports/morning-report.md & html"]
 ```
 
 ---
