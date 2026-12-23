@@ -40,7 +40,7 @@ export class ScoutAgent {
         if (response.data && response.data.issues) {
           rawIssues = response.data.issues;
           fetchedLive = true;
-          console.log('[Scout] Successfully pulled ' + rawIssues.length + ' live issues from SonarQube Cloud.');
+          console.log('[Scout] Successfully pulled live issues from SonarQube Cloud.');
         }
       }
     } catch (error: any) {
