@@ -30,14 +30,3 @@ jobs:
 
       - name: Run Tests & Generate LCOV Coverage
         run: npm test
-
-      - name: SonarQube Cloud Scan (when CI token is configured)
-        if: ${{ secrets.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.organization=parameshwar42
-            -Dsonar.projectKey=Parameshwar42_sonarward
